@@ -1,0 +1,217 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <title>ForgeBrain Labs — Under construction</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta
+      name="description"
+      content="ForgeBrain Labs builds and runs its own SaaS products and apps. Our new website is under construction."
+    />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&amp;family=Space+Grotesk:wght@500;600;700&amp;display=swap"
+      rel="stylesheet"
+    />
+    <style>
+      body {
+        margin: 0;
+        background: #ffffff;
+      }
+      a {
+        color: #0b1f3a;
+      }
+      a:hover {
+        color: #2a4a7a;
+      }
+      a:focus-visible {
+        outline: 3px solid #9db8de;
+        outline-offset: 3px;
+      }
+      h1 {
+        font-family: "Space Grotesk", Inter, sans-serif;
+      }
+      @keyframes fb-raise {
+        from {
+          transform: translateY(20px);
+        }
+        to {
+          transform: translateY(0);
+        }
+      }
+      @media (prefers-reduced-motion: reduce) {
+        .fb-fill {
+          animation: none !important;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <div
+      style="
+        min-height: 100vh;
+        box-sizing: border-box;
+        display: flex;
+        flex-direction: column;
+        background: #ffffff;
+        color: #0b1f3a;
+        font-family: Inter, system-ui, sans-serif;
+        font-size: 17px;
+        line-height: 1.6;
+      "
+    >
+      <header
+        style="
+          width: 100%;
+          box-sizing: border-box;
+          max-width: 1224px;
+          margin: 0 auto;
+          padding: 28px 32px;
+          display: flex;
+          align-items: center;
+          gap: 12px;
+        "
+      >
+        <a href="#top" class="brand"
+          ><img src="assets/logo.png" alt="ForgeBrain Labs" height="100"
+        /></a>
+      </header>
+
+      <main
+        style="
+          flex: 1 0 auto;
+          width: 100%;
+          box-sizing: border-box;
+          max-width: 1224px;
+          margin: 0 auto;
+          padding: 48px 32px 72px;
+          display: flex;
+          flex-wrap: wrap;
+          gap: 64px 72px;
+          align-items: center;
+        "
+      >
+        <div style="flex: 1 1 480px; min-width: 0">
+          <h1
+            style="
+              margin: 0;
+              font-size: clamp(38px, 5.4vw, 76px);
+              line-height: 1.04;
+              letter-spacing: -0.035em;
+              font-weight: 700;
+            "
+          >
+            Our new website is under construction.
+          </h1>
+          <p
+            style="
+              margin: 28px 0 0;
+              max-width: 520px;
+              font-size: 20px;
+              color: #4b5768;
+            "
+          >
+            ForgeBrain Labs builds and runs its own SaaS products and apps. The
+            full site is on its way. Until then, you can still reach us by
+            email.
+          </p>
+          <div
+            style="margin-top: 40px; display: flex; flex-wrap: wrap; gap: 14px"
+          >
+            <a
+              href="mailto:[support@forgebrainlabs.com]"
+              style="
+                text-decoration: none;
+                background: #0b1f3a;
+                color: #ffffff;
+                font-weight: 600;
+                padding: 15px 26px;
+                border-radius: 999px;
+              "
+              >[support@forgebrainlabs.com]</a
+            >
+          </div>
+        </div>
+
+        <div style="flex: 1 1 320px; min-width: 0; max-width: 440px">
+          <svg
+            viewBox="-3 -3 40 40"
+            style="display: block; width: 100%; height: auto"
+            role="img"
+            aria-label="The ForgeBrain Labs logo, partly filled in, as if still being built"
+          >
+            <defs>
+              <clipPath id="fb-tile">
+                <rect width="34" height="34" rx="8"></rect>
+              </clipPath>
+              <clipPath id="fb-built">
+                <rect x="0" y="16" width="34" height="18"></rect>
+              </clipPath>
+            </defs>
+            <g stroke="#C3CEDD" stroke-width="0.12" fill="none">
+              <path
+                d="M-3 0 H37 M-3 34 H37 M0 -3 V37 M34 -3 V37 M17 -3 V37 M-3 11 H37"
+              ></path>
+            </g>
+            <rect
+              width="34"
+              height="34"
+              rx="8"
+              fill="none"
+              stroke="#0B1F3A"
+              stroke-width="0.22"
+              stroke-dasharray="0.9 0.7"
+            ></rect>
+            <path
+              d="M10 22 L17 11 L24 22"
+              stroke="#9DB8DE"
+              stroke-width="3"
+              fill="none"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+            ></path>
+            <g clip-path="url(#fb-tile)">
+              <g
+                class="fb-fill"
+                style="
+                  animation: fb-raise 1.4s cubic-bezier(0.2, 0.7, 0.2, 1) both;
+                "
+              >
+                <rect x="0" y="16" width="34" height="18" fill="#0B1F3A"></rect>
+                <g clip-path="url(#fb-built)">
+                  <path
+                    d="M10 22 L17 11 L24 22"
+                    stroke="#FFFFFF"
+                    stroke-width="3"
+                    fill="none"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                  ></path>
+                </g>
+                <circle cx="17" cy="24.5" r="1.8" fill="#9DB8DE"></circle>
+              </g>
+            </g>
+          </svg>
+        </div>
+      </main>
+
+      <footer style="background: #081629; color: #a9b6c8; font-size: 14px">
+        <div
+          style="
+            max-width: 1160px;
+            margin: 0 auto;
+            padding: 24px 32px;
+            display: flex;
+            flex-wrap: wrap;
+            gap: 16px;
+            align-items: center;
+            justify-content: space-between;
+          "
+        >
+          <span>© 2026 ForgeBrain Labs</span>
+        </div>
+      </footer>
+    </div>
+  </body>
+</html>
