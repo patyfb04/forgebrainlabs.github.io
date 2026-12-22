@@ -32,16 +32,58 @@
       h1 {
         font-family: "Space Grotesk", Inter, sans-serif;
       }
-      @keyframes fb-raise {
+      /* Icon build animation: lines draw out, nodes pop in, fill rises, nodes pulse */
+      .fb-line {
+        stroke-dasharray: 1;
+        animation: fb-draw 0.5s ease-out var(--d, 0s) both;
+      }
+      .fb-node {
+        transform-box: fill-box;
+        transform-origin: center;
+        animation:
+          fb-pop 0.45s cubic-bezier(0.3, 1.6, 0.5, 1) var(--d, 0s) both,
+          fb-pulse 3.2s ease-in-out calc(var(--d, 0s) + 2.4s) infinite;
+      }
+      .fb-rise {
+        animation: fb-rise 1.3s cubic-bezier(0.2, 0.7, 0.2, 1) 1.1s both;
+      }
+      @keyframes fb-draw {
         from {
-          transform: translateY(20px);
+          stroke-dashoffset: 1;
+        }
+        to {
+          stroke-dashoffset: 0;
+        }
+      }
+      @keyframes fb-pop {
+        from {
+          transform: scale(0);
+        }
+        to {
+          transform: scale(1);
+        }
+      }
+      @keyframes fb-pulse {
+        0%,
+        100% {
+          transform: scale(1);
+        }
+        50% {
+          transform: scale(1.07);
+        }
+      }
+      @keyframes fb-rise {
+        from {
+          transform: translateY(480px);
         }
         to {
           transform: translateY(0);
         }
       }
       @media (prefers-reduced-motion: reduce) {
-        .fb-fill {
+        .fb-line,
+        .fb-node,
+        .fb-rise {
           animation: none !important;
         }
       }
@@ -120,7 +162,7 @@
             style="margin-top: 40px; display: flex; flex-wrap: wrap; gap: 14px"
           >
             <a
-              href="mailto:[support@forgebrainlabs.com]"
+              href="mailto:support@forgebrainlabs.com"
               style="
                 text-decoration: none;
                 background: #0b1f3a;
@@ -129,69 +171,61 @@
                 padding: 15px 26px;
                 border-radius: 999px;
               "
-              >[support@forgebrainlabs.com]</a
+              >support@forgebrainlabs.com</a
             >
           </div>
         </div>
 
         <div style="flex: 1 1 320px; min-width: 0; max-width: 440px">
           <svg
-            viewBox="-3 -3 40 40"
+            viewBox="20 50 1180 1160"
             style="display: block; width: 100%; height: auto"
             role="img"
-            aria-label="The ForgeBrain Labs logo, partly filled in, as if still being built"
+            aria-label="The ForgeBrain Labs icon, partly filled in, as if still being built"
           >
             <defs>
               <clipPath id="fb-tile">
-                <rect width="34" height="34" rx="8"></rect>
+                <rect x="115" y="138" width="990" height="979" rx="220"></rect>
               </clipPath>
               <clipPath id="fb-built">
-                <rect x="0" y="16" width="34" height="18"></rect>
+                <rect class="fb-rise" x="0" y="650" width="1220" height="620"></rect>
               </clipPath>
+              <!-- One network, drawn twice: light blue on white, white on navy -->
+              <g id="fb-net">
+                <path class="fb-line" pathLength="1" style="--d: 0.25s" d="M610 645 L408 447"></path>
+                <path class="fb-line" pathLength="1" style="--d: 0.25s" d="M610 645 L848 411"></path>
+                <path class="fb-line" pathLength="1" style="--d: 0.25s" d="M610 645 L362 840"></path>
+                <path class="fb-line" pathLength="1" style="--d: 0.25s" d="M610 645 L614 927"></path>
+                <path class="fb-line" pathLength="1" style="--d: 0.25s" d="M610 645 L862 835"></path>
+                <circle stroke="none" class="fb-node" style="--d: 0s" cx="610" cy="645" r="100"></circle>
+                <circle stroke="none" class="fb-node" style="--d: 0.6s" cx="408" cy="447" r="75"></circle>
+                <circle stroke="none" class="fb-node" style="--d: 0.7s" cx="848" cy="411" r="115"></circle>
+                <circle stroke="none" class="fb-node" style="--d: 0.8s" cx="862" cy="835" r="85"></circle>
+                <circle stroke="none" class="fb-node" style="--d: 0.9s" cx="614" cy="927" r="73"></circle>
+                <circle stroke="none" class="fb-node" style="--d: 1s" cx="362" cy="840" r="90"></circle>
+              </g>
             </defs>
-            <g stroke="#C3CEDD" stroke-width="0.12" fill="none">
-              <path
-                d="M-3 0 H37 M-3 34 H37 M0 -3 V37 M34 -3 V37 M17 -3 V37 M-3 11 H37"
-              ></path>
+            <g stroke="#C9D1DC" stroke-width="3" fill="none">
+              <path d="M110 60 V1195 M610 60 V1195 M1108 60 V1195 M28 138 H1193 M28 448 H1193 M28 1117 H1193"></path>
             </g>
-            <rect
-              width="34"
-              height="34"
-              rx="8"
-              fill="none"
-              stroke="#0B1F3A"
-              stroke-width="0.22"
-              stroke-dasharray="0.9 0.7"
-            ></rect>
-            <path
-              d="M10 22 L17 11 L24 22"
-              stroke="#9DB8DE"
-              stroke-width="3"
-              fill="none"
-              stroke-linecap="round"
-              stroke-linejoin="round"
-            ></path>
+            <use href="#fb-net" fill="#93AFDF" stroke="#93AFDF" stroke-width="30"></use>
             <g clip-path="url(#fb-tile)">
-              <g
-                class="fb-fill"
-                style="
-                  animation: fb-raise 1.4s cubic-bezier(0.2, 0.7, 0.2, 1) both;
-                "
-              >
-                <rect x="0" y="16" width="34" height="18" fill="#0B1F3A"></rect>
-                <g clip-path="url(#fb-built)">
-                  <path
-                    d="M10 22 L17 11 L24 22"
-                    stroke="#FFFFFF"
-                    stroke-width="3"
-                    fill="none"
-                    stroke-linecap="round"
-                    stroke-linejoin="round"
-                  ></path>
-                </g>
-                <circle cx="17" cy="24.5" r="1.8" fill="#9DB8DE"></circle>
+              <g clip-path="url(#fb-built)">
+                <rect x="115" y="138" width="990" height="979" fill="#0B1F3A"></rect>
+                <use href="#fb-net" fill="#FFFFFF" stroke="#FFFFFF" stroke-width="30"></use>
               </g>
             </g>
+            <rect
+              x="115"
+              y="138"
+              width="990"
+              height="979"
+              rx="220"
+              fill="none"
+              stroke="#0B1F3A"
+              stroke-width="8"
+              stroke-dasharray="28 18"
+            ></rect>
           </svg>
         </div>
       </main>
