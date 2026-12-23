@@ -201,14 +201,60 @@
         <div class="contact-inner container">
           <h2 class="contact-title">Let's talk.</h2>
           <p class="contact-lead">
-            Questions about Anamnys, partnerships or a custom project? Write to
-            us. We usually reply within two business days.
+            Questions about Anamnys, partnerships or a custom project? Send us a
+            message. We usually reply within two business days.
           </p>
-          <a
-            href="mailto:support@forgebrainlabs.com"
-            class="btn btn-dark contact-email"
-            >support@forgebrainlabs.com</a
+          <form
+            class="contact-form"
+            action="https://docs.google.com/forms/d/e/1FAIpQLScVH71VytfUMjrXL6DaAnB_TSWYM_vh-SYFM4Qj8R13UrkRqA/formResponse"
+            method="post"
+            target="_blank"
           >
+            <div class="field">
+              <label for="name">Name</label>
+              <input
+                id="name"
+                name="entry.2139451263"
+                type="text"
+                autocomplete="name"
+                maxlength="120"
+                required
+              />
+            </div>
+            <div class="field">
+              <label for="email">Email</label>
+              <input
+                id="email"
+                name="entry.410567921"
+                type="email"
+                autocomplete="email"
+                maxlength="254"
+                required
+              />
+            </div>
+            <div class="field field-wide">
+              <label for="message">Message</label>
+              <textarea
+                id="message"
+                name="entry.2046668434"
+                rows="5"
+                maxlength="4000"
+                required
+              ></textarea>
+            </div>
+            <button type="submit" class="btn btn-dark">Send message</button>
+            <p class="contact-note">
+              We only use your details to reply to you. Messages are stored in
+              Google Forms.
+            </p>
+          </form>
+          <p class="contact-status" role="status" tabindex="-1"></p>
+          <p class="contact-alt">
+            Prefer email? Write to
+            <a href="mailto:support@forgebrainlabs.com"
+              >support@forgebrainlabs.com</a
+            >.
+          </p>
         </div>
       </section>
 
@@ -218,5 +264,34 @@
         </div>
       </footer>
     </div>
+    <script>
+      // Google Forms sends no readable answer to other sites, so only a failed
+      // connection can be detected. Without JavaScript the form still posts and
+      // opens Google's own confirmation page.
+      const form = document.querySelector(".contact-form");
+      const status = document.querySelector(".contact-status");
+      form.addEventListener("submit", async (event) => {
+        event.preventDefault();
+        const button = form.querySelector("button");
+        button.disabled = true;
+        button.textContent = "Sending…";
+        status.textContent = "";
+        try {
+          await fetch(form.action, {
+            method: "POST",
+            mode: "no-cors",
+            body: new URLSearchParams(new FormData(form)),
+          });
+          form.hidden = true;
+          status.textContent = "Message sent. We'll reply by email.";
+          status.focus();
+        } catch {
+          status.textContent =
+            "Your message wasn't sent. Check your connection and try again, or email us.";
+        }
+        button.disabled = false;
+        button.textContent = "Send message";
+      });
+    </script>
   </body>
 </html>
